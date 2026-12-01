@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plateonic: the strength log that tells you what to lift next</title><meta name="description" content="Plateonic is an iPhone strength log that plans your next set and tells you why.">
+<meta name="apple-itunes-app" content="app-id=6837136683">
 <meta name="theme-color" content="#0B0B0A"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <style>
 :root{--iron:#0B0B0A;--slab:#151514;--chalk:#F2F0EB;--chalk2:#B4B2AB;--chalk3:#8C8A84;--hair:rgba(242,240,235,.09);--signal:#FF6A2B}
@@ -27,12 +28,28 @@ ul{padding-left:20px}li{margin:8px 0}
 .hero p.lead{font-size:22px;line-height:1.35;color:var(--chalk);max-width:440px;margin:36px auto 0}
 .hero p.sub{color:var(--chalk3);margin-top:14px}
 footer{border-top:1px solid var(--hair);padding:28px 0 48px;color:var(--chalk3);font-size:14px}
-footer a{color:var(--chalk2);margin-right:18px;text-decoration:none}
+footer a{display:inline-block;color:var(--chalk2);margin-right:18px;text-decoration:none}
 @media(max-width:420px){h1{font-size:28px}nav a{margin-left:14px}}
+.store{display:inline-block;margin-top:30px;padding:13px 26px;border-radius:14px;background:var(--chalk);color:var(--iron);font-weight:600;line-height:1.3;text-decoration:none}
+.store:hover{background:#fff}
+.store:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:860px;margin:40px auto 0;padding:0 20px}
+.shots img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:600px){.shots{display:flex;gap:12px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{flex:0 0 72%;width:72%;scroll-snap-align:start}}
 </style></head><body>
 <main><div class="wrap">
 <div class="hero"><img class="mark" src="/mark.svg" alt=""><img class="word" src="/wordmark.svg" alt="Plateonic">
 <p class="lead">The strength log that tells you what to lift next, and why.</p>
-<p class="sub">For iPhone. In private testing.</p></div></div></main>
-<footer><div class="wrap"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="mailto:support@plateonic.app">support@plateonic.app</a><div style="margin-top:14px">© 2026 Jonah Herold</div></div></footer>
+<p class="sub">Free on iPhone and Apple Watch.</p>
+<!-- App Store link. To count visits that come from this site, make a campaign link in App Store Connect
+     (Analytics › Acquisition › Campaigns › Generate a campaign link, campaign name "site") and paste it
+     over the href below. It looks like https://apps.apple.com/app/apple-store/id6837136683?pt=<provider id>&ct=site&mt=8
+     The press page (/press/index.html) links to the App Store too: give it the same link with ct=press. -->
+<a class="store" href="https://apps.apple.com/us/app/plateonic/id6837136683">Download on the App Store</a></div></div>
+<div class="shots">
+<img src="/img/03-set-editor.jpg" width="600" height="1304" alt="Your level and your maxes, on every set: the set editor at 60 × 10, Intermediate, 1RM 83.">
+<img src="/img/05-strength.jpg" width="600" height="1304" alt="How strong are you? Scored out of 100: a strength score of 62, Intermediate, stronger than 62 in 100.">
+<img src="/img/02-today.jpg" width="600" height="1304" alt="Your workout, already built: Today's Back and chest workout, nine exercises, 27 sets, 62 minutes.">
+</div></main>
+<footer><div class="wrap"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/press/">Press</a><a href="mailto:support@plateonic.app">support@plateonic.app</a><div style="margin-top:14px">© 2026 Jonah Herold</div></div></footer>
 </body></html>
