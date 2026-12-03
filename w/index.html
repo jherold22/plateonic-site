@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A workout on Plateonic</title><meta name="description" content="A workout shared from Plateonic, the strength log that sets your weights from your own lifts.">
+<meta property="og:title" content="A workout on Plateonic"><meta property="og:site_name" content="Plateonic">
+<meta property="og:description" content="Open it in Plateonic, or see its exercises here.">
+<meta name="apple-itunes-app" content="app-id=6837136683">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0A"><link rel="icon" href="/mark.svg" type="image/svg+xml">
+<style>
+:root{--iron:#0B0B0A;--slab:#151514;--chalk:#F2F0EB;--chalk2:#B4B2AB;--chalk3:#8C8A84;--hair:rgba(242,240,235,.09);--signal:#FF6A2B}
+*{box-sizing:border-box}
+html{background:var(--iron);color:var(--chalk);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+header{padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{height:22px}.brand .word{height:10px}
+main{padding:12px 0 64px}
+h1{font-size:32px;line-height:1.12;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.meta{color:var(--chalk3);font-size:15px;margin:8px 0 0}
+.list{margin:24px 0 0;padding:4px 16px;background:var(--slab);border:1px solid var(--hair);border-radius:20px;list-style:none}
+.list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}
+.list li:first-child,.list li.head+li{border-top:0}
+.list li.head{display:block;padding:12px 0 0;border-top:1px solid var(--hair);color:var(--signal);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.list li.head:first-child{border-top:0}
+.list li.pair{padding-left:12px;border-left:2px solid rgba(255,106,43,.5)}
+.name{flex:1;min-width:0}
+.name b{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.name span{display:block;color:var(--chalk3);font-size:13px}
+.sets{color:var(--chalk2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+.why{color:var(--chalk2);margin:28px 0 0}
+.store{display:block;margin-top:20px;padding:14px 26px;border-radius:14px;background:var(--chalk);color:var(--iron);font-weight:600;line-height:1.3;text-align:center;text-decoration:none}
+.store:hover{background:#fff}
+.open{display:block;margin-top:12px;padding:13px 26px;border-radius:14px;border:1px solid rgba(242,240,235,.18);color:var(--chalk);font-weight:600;text-align:center;text-decoration:none}
+.store:focus-visible,.open:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.problem{font-size:22px;line-height:1.3;margin:0}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="/" aria-label="Plateonic home"><img class="mark" src="/mark.svg" alt=""><img class="word" src="/wordmark.svg" alt="Plateonic"></a></div></header>
+<main><div class="wrap">
+<section id="workout" hidden>
+<h1 id="name"></h1>
+<p class="meta" id="meta"></p>
+<ul class="list" id="list"></ul>
+<p class="why">Plateonic sets the weights from your own lifts.</p>
+</section>
+<p class="problem" id="problem" hidden></p>
+<a class="store" href="https://apps.apple.com/us/app/plateonic/id6837136683">Download on the App Store</a>
+<a class="open" id="open" href="plateonic://w/" hidden>Open in Plateonic</a>
+</div></main>
+<script>
+// The workout is in the part of the link after "#", which the browser never sends to this site:
+// JSON, raw DEFLATE, then base64url, as the app writes it (WorkoutLink.swift). Read here, shown with textContent only.
+(async function () {
+  const VERSION = 1, MAX_TEXT = 8192, MAX_BODY = 65536;
+  const $ = (id) => document.getElementById(id);
+  function problem(words) { $("problem").textContent = words; $("problem").hidden = false; }
+  let text = location.hash.slice(1);
+  try { text = decodeURIComponent(text); } catch (e) {}
+  text = text.replace(/[\s=]/g, "");
+  if (!text) { problem("This link can't be read."); return; }
+  let w;
+  try {
+    if (text.length > MAX_TEXT || !/^[A-Za-z0-9_-]+$/.test(text)) throw new Error("text");
+    const b64 = text.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64 + "=".repeat((4 - b64.length % 4) % 4));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const json = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    if (json.length > MAX_BODY) throw new Error("size");
+    w = JSON.parse(json);
+  } catch (e) { problem("This link can't be read."); return; }
+  if (typeof w.v === "number" && w.v > VERSION) { problem("This workout needs a newer Plateonic."); return; }
+  const items = Array.isArray(w.x) ? w.x.slice(0, 60) : [];
+  if (typeof w.n !== "string" || !w.n.trim() || items.length === 0) { problem("This link can't be read."); return; }
+  const int = (v, d) => (Number.isInteger(v) ? v : d);
+  const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+  const sets = items.reduce((s, i) => s + int(i.s, 0), 0);
+  $("name").textContent = w.n.slice(0, 100);
+  document.title = w.n.slice(0, 100) + " · Plateonic";
+  $("meta").textContent = [plural(items.length, "exercise"), plural(sets, "set"), "~" + int(w.t, 0) + " min"].join(" · ");
+  const list = $("list"), heads = {};
+  for (const i of items) {
+    const pair = typeof i.g === "string" ? i.g : null;
+    if (pair !== null && !(pair in heads)) {
+      heads[pair] = Object.keys(heads).length + 1;
+      const head = document.createElement("li");
+      head.className = "head";
+      head.textContent = "Superset " + heads[pair];
+      list.appendChild(head);
+    }
+    const li = document.createElement("li");
+    if (pair !== null) li.className = "pair";
+    const name = document.createElement("div"), b = document.createElement("b"), m = document.createElement("span");
+    name.className = "name";
+    b.textContent = String(i.n || "Exercise").slice(0, 100);
+    m.textContent = typeof i.m === "string" ? i.m.slice(0, 100) : "";
+    name.append(b, m);
+    const low = int(i.l, 0), high = Math.max(low, int(i.h, low));
+    const reps = (high > low ? low + "–" + high : String(low)) + (i.t === true ? "s" : "");
+    const s = document.createElement("div");
+    s.className = "sets";
+    s.textContent = int(i.s, 0) + " × " + reps;
+    li.append(name, s);
+    list.appendChild(li);
+  }
+  $("workout").hidden = false;
+  $("open").href = "plateonic://w/#" + text;
+  $("open").hidden = false;
+})();
+</script>
+</body></html>

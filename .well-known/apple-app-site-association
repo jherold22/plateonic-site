@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["LY74PP227V.app.physiq.ios", "LY74PP227V.app.physiq.ios.dev"],
+        "components": [
+          { "/": "/w", "comment": "A shared workout" },
+          { "/": "/w/*", "comment": "A shared workout" }
+        ]
+      }
+    ]
+  }
+}
